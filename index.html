@@ -450,10 +450,15 @@
 
         // Sub-menu Slide Penerima Anugerah
         const DEFAULT_SLIDE_LINKS = {
+            prasekolah: { title: 'ANUGERAH PRASEKOLAH', url: 'https://canva.link/nl00y4takt88fw7', icon: 'fa-child-reaching' },
             kurikulum: { title: 'ANUGERAH KURIKULUM', url: 'https://canva.link/qppqgd3ig0uc5p2', icon: 'fa-book-bookmark' },
             hem: { title: 'ANUGERAH HAL EHWAL MURID', url: 'https://canva.link/3q649ti0oi9wcug', icon: 'fa-user-shield' },
+            pengawas: { title: 'PENGHARGAAN PENGAWAS', url: 'https://canva.link/e6rcsgq3wqrojaz', icon: 'fa-user-tie' },
+            pengawasPss: { title: 'PENGHARGAAN PENGAWAS PSS', url: 'https://canva.link/mrtzdzvkl57rmoj', icon: 'fa-book-reader' },
             kokurikulum: { title: 'ANUGERAH KOKURIKULUM', url: 'https://canva.link/u3wku9v5pichaxh', icon: 'fa-medal' },
             pibg: { title: 'PENERIMA INSENTIF PIBG', url: 'https://canva.link/mt1aulij9qwyy3z', icon: 'fa-hand-holding-dollar' },
+            graduasiTahun6: { title: 'GRADUASI TAHUN 6', url: 'https://canva.link/8yceijkzhz95m01', icon: 'fa-graduation-cap' },
+            graduasiPrasekolah: { title: 'GRADUASI PRASEKOLAH', url: 'https://canva.link/0pah19hymhv69ma', icon: 'fa-user-graduate' },
             tokohKokoLelaki: { title: 'TOKOH KOKURIKULUM (LELAKI)', url: '', icon: 'fa-award' },
             tokohKokoPerempuan: { title: 'TOKOH KOKURIKULUM (PEREMPUAN)', url: '', icon: 'fa-award' },
             tokohMurid: { title: 'TOKOH MURID', url: '', icon: 'fa-crown' }
@@ -648,14 +653,19 @@
         function openSlidesModal() {
             const s = appState.slideLinks;
             const list = [
+                s.prasekolah,
                 s.kurikulum,
                 s.hem,
+                s.pengawas,
+                s.pengawasPss,
                 s.kokurikulum,
                 s.pibg,
+                s.graduasiTahun6,
+                s.graduasiPrasekolah,
                 s.tokohKokoLelaki,
                 s.tokohKokoPerempuan,
                 s.tokohMurid
-            ];
+            ].filter(Boolean);
 
             const html = `
                 <p class="text-xs text-blue-200 mb-2">Pilih kategori anugerah untuk melihat paparan slaid penerima:</p>
@@ -918,8 +928,8 @@
                     if (snap.exists()) {
                         const data = snap.data();
                         if (data.menus) appState.menus = JSON.parse(data.menus);
-                        if (data.galleryLinks) appState.galleryLinks = JSON.parse(data.galleryLinks);
-                        if (data.slideLinks) appState.slideLinks = JSON.parse(data.slideLinks);
+                        if (data.galleryLinks) appState.galleryLinks = { ...DEFAULT_GALLERY_LINKS, ...JSON.parse(data.galleryLinks) };
+                        if (data.slideLinks) appState.slideLinks = { ...DEFAULT_SLIDE_LINKS, ...JSON.parse(data.slideLinks) };
                         renderMainMenu();
                     } else {
                         syncConfigToFirestore();
