@@ -386,8 +386,8 @@
                 title: 'TENTATIF',
                 subtitle: 'Atur Cara Rasmi Majlis',
                 icon: 'fa-clock',
-                type: 'internal',
-                url: ''
+                type: 'external',
+                url: 'https://drive.google.com/file/d/1Q1jgmvjslp39aEwyMQk1blhoBUGYCAHq/view?usp=sharing'
             },
             {
                 id: 'buku-program',
@@ -451,6 +451,7 @@
         // Sub-menu Slide Penerima Anugerah
         const DEFAULT_SLIDE_LINKS = {
             prasekolah: { title: 'ANUGERAH PRASEKOLAH', url: 'https://canva.link/nl00y4takt88fw7', icon: 'fa-child-reaching' },
+            permataHarapan: { title: 'ANUGERAH PERMATA HARAPAN', url: 'https://canva.link/n9o4g7zqzwqp91l', icon: 'fa-gem' },
             kurikulum: { title: 'ANUGERAH KURIKULUM', url: 'https://canva.link/qppqgd3ig0uc5p2', icon: 'fa-book-bookmark' },
             hem: { title: 'ANUGERAH HAL EHWAL MURID', url: 'https://canva.link/3q649ti0oi9wcug', icon: 'fa-user-shield' },
             pengawas: { title: 'PENGHARGAAN PENGAWAS', url: 'https://canva.link/e6rcsgq3wqrojaz', icon: 'fa-user-tie' },
@@ -654,6 +655,7 @@
             const s = appState.slideLinks;
             const list = [
                 s.prasekolah,
+                s.permataHarapan,
                 s.kurikulum,
                 s.hem,
                 s.pengawas,
@@ -927,7 +929,15 @@
                 onSnapshot(configRef, (snap) => {
                     if (snap.exists()) {
                         const data = snap.data();
-                        if (data.menus) appState.menus = JSON.parse(data.menus);
+                        if (data.menus) {
+                            const savedMenus = JSON.parse(data.menus);
+                            appState.menus = savedMenus.map(m => {
+                                if (m.id === 'tentatif' && !m.url) {
+                                    return { ...m, type: 'external', url: 'https://drive.google.com/file/d/1Q1jgmvjslp39aEwyMQk1blhoBUGYCAHq/view?usp=sharing' };
+                                }
+                                return m;
+                            });
+                        }
                         if (data.galleryLinks) appState.galleryLinks = { ...DEFAULT_GALLERY_LINKS, ...JSON.parse(data.galleryLinks) };
                         if (data.slideLinks) appState.slideLinks = { ...DEFAULT_SLIDE_LINKS, ...JSON.parse(data.slideLinks) };
                         renderMainMenu();
