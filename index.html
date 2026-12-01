@@ -4,6 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Majlis Anugerah Kecemerlangan & Graduasi SKPK Miri 2026</title>
+    <meta name="theme-color" content="#051942">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Majlis Anugerah SKPK Miri">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/png" href="ikon.png">
+    <link rel="shortcut icon" type="image/png" href="ikon.png">
+    <link rel="apple-touch-icon" href="ikon.png">
+    <link rel="manifest" id="app-manifest">
+    <script>
+        // Menjana Web App Manifest secara dinamik menggunakan ikon.png untuk pemasangan di laptop dan telefon pintar
+        (function() {
+            const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+            const iconUrl = baseUrl + 'ikon.png';
+            const manifestData = {
+                name: 'Majlis Anugerah Kecemerlangan & Graduasi SKPK Miri 2026',
+                short_name: 'Majlis Anugerah 2026',
+                description: 'Aplikasi Rasmi Majlis Anugerah Kecemerlangan & Graduasi SK Pendidikan Khas Miri 2026',
+                start_url: window.location.href,
+                display: 'standalone',
+                background_color: '#020b24',
+                theme_color: '#051942',
+                icons: [
+                    {
+                        src: iconUrl,
+                        sizes: '192x192',
+                        type: 'image/png',
+                        purpose: 'any maskable'
+                    },
+                    {
+                        src: iconUrl,
+                        sizes: '512x512',
+                        type: 'image/png',
+                        purpose: 'any maskable'
+                    }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+            const manifestEl = document.getElementById('app-manifest');
+            if (manifestEl) {
+                manifestEl.setAttribute('href', URL.createObjectURL(blob));
+            }
+        })();
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
