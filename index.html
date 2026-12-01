@@ -387,15 +387,15 @@
                 subtitle: 'Atur Cara Rasmi Majlis',
                 icon: 'fa-clock',
                 type: 'external',
-                url: 'https://drive.google.com/file/d/1Q1jgmvjslp39aEwyMQk1blhoBUGYCAHq/view?usp=sharing'
+                url: 'https://drive.google.com/file/d/1vD2FPn2AY9xX5gbubtICYHpKI6QMrH8h/view?usp=sharing'
             },
             {
                 id: 'buku-program',
                 title: 'BUKU PROGRAM',
                 subtitle: 'E-Buku Program & Jawatankuasa',
                 icon: 'fa-book-open',
-                type: 'internal',
-                url: ''
+                type: 'external',
+                url: 'https://anyflip.com/ehece/ocym/'
             },
             {
                 id: 'kehadiran',
@@ -450,19 +450,18 @@
 
         // Sub-menu Slide Penerima Anugerah
         const DEFAULT_SLIDE_LINKS = {
-            prasekolah: { title: 'ANUGERAH PRASEKOLAH', url: 'https://canva.link/nl00y4takt88fw7', icon: 'fa-child-reaching' },
-            permataHarapan: { title: 'ANUGERAH PERMATA HARAPAN', url: 'https://canva.link/n9o4g7zqzwqp91l', icon: 'fa-gem' },
-            kurikulum: { title: 'ANUGERAH KURIKULUM', url: 'https://canva.link/qppqgd3ig0uc5p2', icon: 'fa-book-bookmark' },
-            hem: { title: 'ANUGERAH HAL EHWAL MURID', url: 'https://canva.link/3q649ti0oi9wcug', icon: 'fa-user-shield' },
-            pengawas: { title: 'PENGHARGAAN PENGAWAS', url: 'https://canva.link/e6rcsgq3wqrojaz', icon: 'fa-user-tie' },
-            pengawasPss: { title: 'PENGHARGAAN PENGAWAS PSS', url: 'https://canva.link/mrtzdzvkl57rmoj', icon: 'fa-book-reader' },
-            kokurikulum: { title: 'ANUGERAH KOKURIKULUM', url: 'https://canva.link/u3wku9v5pichaxh', icon: 'fa-medal' },
-            pibg: { title: 'PENERIMA INSENTIF PIBG', url: 'https://canva.link/mt1aulij9qwyy3z', icon: 'fa-hand-holding-dollar' },
-            graduasiTahun6: { title: 'GRADUASI TAHUN 6', url: 'https://canva.link/8yceijkzhz95m01', icon: 'fa-graduation-cap' },
-            graduasiPrasekolah: { title: 'GRADUASI PRASEKOLAH', url: 'https://canva.link/0pah19hymhv69ma', icon: 'fa-user-graduate' },
-            tokohKokoLelaki: { title: 'TOKOH KOKURIKULUM (LELAKI)', url: '', icon: 'fa-award' },
-            tokohKokoPerempuan: { title: 'TOKOH KOKURIKULUM (PEREMPUAN)', url: '', icon: 'fa-award' },
-            tokohMurid: { title: 'TOKOH MURID', url: '', icon: 'fa-crown' }
+            prasekolah: { title: 'ANUGERAH PRASEKOLAH', url: 'https://canva.link/nl00y4takt88fw7', icon: 'fa-child-reaching', locked: false },
+            kurikulum: { title: 'ANUGERAH KURIKULUM', url: 'https://canva.link/qppqgd3ig0uc5p2', icon: 'fa-book-bookmark', locked: false },
+            hem: { title: 'ANUGERAH HAL EHWAL MURID', url: 'https://canva.link/3q649ti0oi9wcug', icon: 'fa-user-shield', locked: false },
+            pengawas: { title: 'PENGHARGAAN PENGAWAS', url: 'https://canva.link/e6rcsgq3wqrojaz', icon: 'fa-user-tie', locked: false },
+            pengawasPss: { title: 'PENGHARGAAN PENGAWAS PSS', url: 'https://canva.link/mrtzdzvkl57rmoj', icon: 'fa-book-reader', locked: false },
+            kokurikulum: { title: 'ANUGERAH KOKURIKULUM', url: 'https://canva.link/u3wku9v5pichaxh', icon: 'fa-medal', locked: false },
+            pibg: { title: 'PENERIMA INSENTIF PIBG', url: 'https://canva.link/mt1aulij9qwyy3z', icon: 'fa-hand-holding-dollar', locked: false },
+            graduasiTahun6: { title: 'GRADUASI TAHUN 6', url: 'https://canva.link/8yceijkzhz95m01', icon: 'fa-graduation-cap', locked: false },
+            graduasiPrasekolah: { title: 'GRADUASI PRASEKOLAH', url: 'https://canva.link/0pah19hymhv69ma', icon: 'fa-user-graduate', locked: false },
+            tokohKokurikulum: { title: 'TOKOH KOKURIKULUM', url: 'https://canva.link/qach4qvnr086h6k', icon: 'fa-award', locked: true },
+            permataHarapan: { title: 'ANUGERAH PERMATA HARAPAN', url: 'https://canva.link/n9o4g7zqzwqp91l', icon: 'fa-gem', locked: true },
+            tokohMurid: { title: 'TOKOH MURID', url: 'https://canva.link/uxe3a5egc9vgvg7', icon: 'fa-crown', locked: true }
         };
 
         // Keadaan Semasa Aplikasi
@@ -653,39 +652,50 @@
         // Modal Slide Penerima Anugerah
         function openSlidesModal() {
             const s = appState.slideLinks;
-            const list = [
-                s.prasekolah,
-                s.permataHarapan,
-                s.kurikulum,
-                s.hem,
-                s.pengawas,
-                s.pengawasPss,
-                s.kokurikulum,
-                s.pibg,
-                s.graduasiTahun6,
-                s.graduasiPrasekolah,
-                s.tokohKokoLelaki,
-                s.tokohKokoPerempuan,
-                s.tokohMurid
-            ].filter(Boolean);
+            const orderedKeys = [
+                'prasekolah',
+                'kurikulum',
+                'hem',
+                'pengawas',
+                'pengawasPss',
+                'kokurikulum',
+                'pibg',
+                'graduasiTahun6',
+                'graduasiPrasekolah',
+                'tokohKokurikulum',
+                'permataHarapan',
+                'tokohMurid'
+            ];
+            const list = orderedKeys.map(k => s[k]).filter(Boolean);
 
             const html = `
                 <p class="text-xs text-blue-200 mb-2">Pilih kategori anugerah untuk melihat paparan slaid penerima:</p>
                 <div class="space-y-2">
-                    ${list.map(item => `
-                        <a href="${item.url || '#'}" ${item.url ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="event.preventDefault(); showToast(\'Slaid kategori ini belum dimuat naik oleh Admin.\')"'}
-                           class="gold-btn w-full rounded-xl p-3 flex items-center justify-between group">
+                    ${list.map(item => {
+                        const isAvailable = item.url && !item.locked;
+                        const statusLabel = item.locked ? 'Belum Dibuka' : (item.url ? 'Buka Slaid' : 'Akan Datang');
+                        const statusStyle = item.locked
+                            ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
+                            : (item.url ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-white/10 text-blue-200/60');
+                        const alertMsg = item.locked
+                            ? 'Akses slaid ini masih ditutup sehingga pengumuman rasmi.'
+                            : 'Slaid kategori ini belum dimuat naik oleh Admin.';
+
+                        return `
+                        <a href="${isAvailable ? item.url : '#'}" ${isAvailable ? 'target="_blank" rel="noopener noreferrer"' : `onclick="event.preventDefault(); showToast('${alertMsg}')"`}
+                           class="gold-btn w-full rounded-xl p-3 flex items-center justify-between group ${item.locked ? 'opacity-85' : ''}">
                             <div class="flex items-center gap-3">
                                 <div class="gold-icon-badge w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0">
-                                    <i class="fa-solid ${item.icon}"></i>
+                                    <i class="fa-solid ${item.locked ? 'fa-lock' : item.icon}"></i>
                                 </div>
                                 <span class="font-bold text-xs text-[#FDE08D] uppercase tracking-wide">${item.title}</span>
                             </div>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full ${item.url ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-white/10 text-blue-200/60'}">
-                                ${item.url ? 'Buka Slaid' : 'Akan Datang'}
+                            <span class="text-[10px] px-2 py-0.5 rounded-full shrink-0 ${statusStyle}">
+                                ${statusLabel}
                             </span>
                         </a>
-                    `).join('')}
+                    `;
+                    }).join('')}
                 </div>
             `;
             showContentModal('SLIDE PENERIMA ANUGERAH', 'Senarai & Paparan Penerima Anugerah 2026', 'fa-trophy', html);
@@ -803,14 +813,41 @@
             `).join('');
 
             // 3. Pautan Slide Penerima Anugerah
+            const slideOrder = [
+                'prasekolah', 'kurikulum', 'hem', 'pengawas', 'pengawasPss',
+                'kokurikulum', 'pibg', 'graduasiTahun6', 'graduasiPrasekolah',
+                'tokohKokurikulum', 'permataHarapan', 'tokohMurid'
+            ];
             const slideList = document.getElementById('adminSlideLinksList');
-            slideList.innerHTML = Object.entries(appState.slideLinks).map(([key, item]) => `
-                <div class="bg-[#020b24]/70 p-2.5 rounded-xl border border-[#D4AF37]/25 space-y-1">
-                    <label class="block text-[11px] font-bold text-[#FDE08D]">${item.title}</label>
+            slideList.innerHTML = slideOrder.map(key => {
+                const item = appState.slideLinks[key];
+                if (!item) return '';
+                return `
+                <div class="bg-[#020b24]/70 p-2.5 rounded-xl border border-[#D4AF37]/25 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-[11px] font-bold text-[#FDE08D]">${item.title}</label>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-0.5 rounded-full text-[10px] font-semibold ${item.locked ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'}">
+                            <input type="checkbox" data-slide-lock="${key}" ${!item.locked ? 'checked' : ''} onchange="toggleSlideLockPreview(this)" class="accent-[#D4AF37] w-3 h-3">
+                            <span>${item.locked ? 'Tutup Akses' : 'Buka Akses'}</span>
+                        </label>
+                    </div>
                     <input type="url" data-slide-key="${key}" value="${item.url || ''}" placeholder="https://canva.link/..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#041233] border border-[#D4AF37]/30 text-xs text-white focus:border-[#FDE08D] focus:outline-none">
                 </div>
-            `).join('');
+                `;
+            }).join('');
         }
+
+        window.toggleSlideLockPreview = function(checkbox) {
+            const label = checkbox.closest('label');
+            const span = label.querySelector('span');
+            if (checkbox.checked) {
+                label.className = 'inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+                span.textContent = 'Buka Akses';
+            } else {
+                label.className = 'inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+                span.textContent = 'Tutup Akses';
+            }
+        };
 
         window.saveAllAdminLinks = async function() {
             document.querySelectorAll('[data-main-idx]').forEach(input => {
@@ -832,9 +869,16 @@
                 appState.slideLinks[key].url = input.value.trim();
             });
 
+            document.querySelectorAll('[data-slide-lock]').forEach(checkbox => {
+                const key = checkbox.getAttribute('data-slide-lock');
+                if (appState.slideLinks[key]) {
+                    appState.slideLinks[key].locked = !checkbox.checked;
+                }
+            });
+
             await syncConfigToFirestore();
             renderMainMenu();
-            showToast('Semua pautan berjaya dikemas kini!');
+            showToast('Semua pautan & tetapan akses berjaya disimpan!');
         };
 
         window.handleAddNewMenuTab = async function(e) {
@@ -932,14 +976,26 @@
                         if (data.menus) {
                             const savedMenus = JSON.parse(data.menus);
                             appState.menus = savedMenus.map(m => {
-                                if (m.id === 'tentatif' && !m.url) {
-                                    return { ...m, type: 'external', url: 'https://drive.google.com/file/d/1Q1jgmvjslp39aEwyMQk1blhoBUGYCAHq/view?usp=sharing' };
+                                if (m.id === 'tentatif' && (!m.url || m.url === 'https://drive.google.com/file/d/1Q1jgmvjslp39aEwyMQk1blhoBUGYCAHq/view?usp=sharing')) {
+                                    return { ...m, type: 'external', url: 'https://drive.google.com/file/d/1vD2FPn2AY9xX5gbubtICYHpKI6QMrH8h/view?usp=sharing' };
+                                }
+                                if (m.id === 'buku-program' && !m.url) {
+                                    return { ...m, type: 'external', url: 'https://anyflip.com/ehece/ocym/' };
                                 }
                                 return m;
                             });
                         }
                         if (data.galleryLinks) appState.galleryLinks = { ...DEFAULT_GALLERY_LINKS, ...JSON.parse(data.galleryLinks) };
-                        if (data.slideLinks) appState.slideLinks = { ...DEFAULT_SLIDE_LINKS, ...JSON.parse(data.slideLinks) };
+                        if (data.slideLinks) {
+                            const savedSlides = JSON.parse(data.slideLinks);
+                            const mergedSlides = { ...DEFAULT_SLIDE_LINKS };
+                            Object.keys(mergedSlides).forEach(k => {
+                                if (savedSlides[k]) {
+                                    mergedSlides[k] = { ...mergedSlides[k], ...savedSlides[k] };
+                                }
+                            });
+                            appState.slideLinks = mergedSlides;
+                        }
                         renderMainMenu();
                     } else {
                         syncConfigToFirestore();
